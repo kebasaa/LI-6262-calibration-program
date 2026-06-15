@@ -402,6 +402,15 @@ class Main(QMainWindow, Ui_Dialog):
         log.info("Shutdown completed")
 		
 if __name__ == "__main__":
+    # This tells Windows to use my icon
+    if sys.platform == 'win32':
+        import ctypes
+        try:
+            myappid = 'mycompany.myproduct.subproduct.version' # arbitrary string
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
+        except:
+            pass
+
     app = QApplication(sys.argv)
     myapp = Main()
     myapp.show()

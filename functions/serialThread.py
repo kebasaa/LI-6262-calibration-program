@@ -1,4 +1,4 @@
-import serial
+import serial, sys
 from time import sleep
 from PyQt5.QtCore import QThread, pyqtSignal
 
@@ -18,7 +18,11 @@ class serialThread(QThread):
         # Signal to shut down
         self.__stopping=False
 		
-        self.port = "\\\\.\\" + self.port
+        # Use Windows-specific prefix for COM ports to handle COM10+, 
+        # but use raw device name for Linux/macOS
+        if sys.platform == 'win32':
+            self.port = "\\\\.\\" + self.port
+            
         self.serialDevice = serial.Serial(self.port, 9600, timeout=2)
 	
     def run(self):
