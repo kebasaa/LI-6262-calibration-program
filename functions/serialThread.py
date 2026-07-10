@@ -1,6 +1,6 @@
 import serial, sys
 from time import sleep
-from PyQt5.QtCore import QThread, pyqtSignal
+from PyQt6.QtCore import QThread, pyqtSignal
 
 import logging
 log = logging.getLogger('root')

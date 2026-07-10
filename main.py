@@ -19,10 +19,10 @@ import os
 import math
 from time import strftime # For logging
 
-# Import Qt5
-from PyQt5 import QtCore, QtGui, QtWidgets
-from PyQt5.QtCore import *
-from PyQt5.QtWidgets import *
+# Import Qt6
+from PyQt6 import QtCore, QtGui, QtWidgets
+from PyQt6.QtCore import *
+from PyQt6.QtWidgets import *
 
 # Import pyqtgraph for live plotting
 import pyqtgraph as pg
